@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LGDUSA mobile tracking dashboard">
+    <title>LGD Mobile Tracking Dashboard</title>
+    <link rel="icon" type="image/ico" href="images/favicon.png">
+    <link rel="stylesheet" href="css/linearicons.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+    <main class="dashboard-shell">
+        <section class="login-view" id="loginView" aria-labelledby="loginTitle">
+            <div class="brand-panel">
+                <a class="brand-link" href="index.html" aria-label="LGDUSA home">
+                    <img src="images/logo.png" alt="LGDUSA">
+                    <span>LGDUSA</span>
+                </a>
+                <h1 id="loginTitle">LGD Mobile Tracking Dashboard</h1>
+                <p>Sign in to control Android mobile with LGDUSA.</p>
+                <div class="device-preview" aria-hidden="true">
+                    <div class="phone-mockup">
+                        <div class="phone-speaker"></div>
+                        <div class="phone-screen">
+                            <div class="phone-status">
+                                <span>LGDUSA</span>
+                                <span>09:41</span>
+                            </div>
+                            <div class="phone-user">
+                                <span class="lnr lnr-user"></span>
+                                <div>
+                                    <strong>Santosh</strong>
+                                    <p>Office mobile admin</p>
+                                </div>
+                            </div>
+                            <div class="phone-card">
+                                <small>Tracked device</small>
+                                <strong>Office Android</strong>
+                                <p>Online - Office zone</p>
+                            </div>
+                            <div class="phone-grid">
+                                <span>Lock</span>
+                                <span>Apps</span>
+                                <span>Locate</span>
+                                <span>Logs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="login-card" id="loginForm">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="admin@lgdusa.com" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+
+                <div class="form-row">
+                    <label class="check-control">
+                        <input type="checkbox" id="rememberDevice">
+                        <span>Remember device</span>
+                    </label>
+                    <a href="#recover">Forgot password?</a>
+                </div>
+
+                <button class="primary-action" type="submit">
+                    <span class="lnr lnr-lock"></span>
+                    Sign in
+                </button>
+                <p class="form-note" id="loginMessage" role="status"></p>
+            </form>
+        </section>
+
+        <section class="app-view is-hidden" id="appView" aria-label="Office mobile control dashboard">
+            <aside class="sidebar">
+                <a class="sidebar-brand" href="index.html">
+                    <img src="images/logo.png" alt="LGDUSA">
+                    <span>LGDUSA</span>
+                </a>
+                <nav class="side-nav" aria-label="LGD mobile tracking dashboard navigation">
+                    <a class="active" href="#overview"><span class="lnr lnr-home"></span>Overview</a>
+                    <a href="#controls"><span class="lnr lnr-smartphone"></span>Controls</a>
+                    <a href="#activity"><span class="lnr lnr-list"></span>Activity</a>
+                    <a href="#location"><span class="lnr lnr-map-marker"></span>Location</a>
+                    <a href="#login" id="loginTab"><span class="lnr lnr-lock"></span>Login</a>
+                </nav>
+            </aside>
+
+            <section class="content-panel">
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">Signed in as LGDUSA admin</p>
+                        <h2>Office Android Mobile Control</h2>
+                    </div>
+                    <button class="ghost-action" type="button" id="logoutButton">
+                        <span class="lnr lnr-exit"></span>
+                        Log out
+                    </button>
+                </header>
+
+                <section class="status-grid" id="overview">
+                    <article class="status-card">
+                        <span class="lnr lnr-smartphone"></span>
+                        <div>
+                            <p>Tracked Device</p>
+                            <strong>Office Android Mobile</strong>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="lnr lnr-clock"></span>
+                        <div>
+                            <p>Screen Time Today</p>
+                            <strong>2h 15m</strong>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="lnr lnr-map-marker"></span>
+                        <div>
+                            <p>Last Location</p>
+                            <strong>Home zone</strong>
+                        </div>
+                    </article>
+                    <article class="status-card">
+                        <span class="lnr lnr-lock"></span>
+                        <div>
+                            <p>Device State</p>
+                            <strong id="deviceState">Unlocked</strong>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="control-layout" id="controls">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h3>Quick Controls</h3>
+                            <span id="syncState">Ready</span>
+                        </div>
+                        <div class="control-list">
+                            <button class="control-button" type="button" data-action="Lock phone">
+                                <span class="lnr lnr-lock"></span>
+                                Lock phone
+                            </button>
+                            <button class="control-button" type="button" data-action="Allow apps">
+                                <span class="lnr lnr-checkmark-circle"></span>
+                                Allow apps
+                            </button>
+                            <button class="control-button" type="button" data-action="Block apps">
+                                <span class="lnr lnr-cross-circle"></span>
+                                Block apps
+                            </button>
+                            <button class="control-button" type="button" data-action="Request location">
+                                <span class="lnr lnr-location"></span>
+                                Request location
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h3>Screen Time Limit</h3>
+                            <span><output id="limitValue" for="timeLimit">3h</output></span>
+                        </div>
+                        <input id="timeLimit" type="range" min="1" max="8" value="3">
+                        <div class="limit-labels">
+                            <span>1h</span>
+                            <span>8h</span>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="data-grid">
+                    <article class="panel" id="activity">
+                        <div class="panel-header">
+                            <h3>Recent Activity</h3>
+                            <span>Live sample</span>
+                        </div>
+                        <ul class="activity-list" id="activityList">
+                            <li><span class="lnr lnr-smartphone"></span>Office mobile synced 3 minutes ago</li>
+                            <li><span class="lnr lnr-warning"></span>Unapproved app blocked by rule</li>
+                            <li><span class="lnr lnr-map-marker"></span>Device entered office zone</li>
+                        </ul>
+                    </article>
+
+                    <article class="panel" id="location">
+                        <div class="panel-header">
+                            <h3>Location</h3>
+                            <span>Home zone</span>
+                        </div>
+                        <div class="map-box">
+                            <span class="lnr lnr-map-marker"></span>
+                            <p>Last checked 3 minutes ago</p>
+                        </div>
+                    </article>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
